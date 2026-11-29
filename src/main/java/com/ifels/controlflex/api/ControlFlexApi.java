@@ -133,7 +133,7 @@ public final class ControlFlexApi {
      * the player to be in that state.</p>
      *
      * @return provider instance, or null if ControlFlex is not available or too old
-     * @since 0.9.3.0
+     * @since 0.9.2.5
      */
     public static IStateAdaptationProvider getStateAdaptationProvider() {
         return stateAdaptationProvider;

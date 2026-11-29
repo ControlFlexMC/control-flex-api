@@ -1,7 +1,7 @@
 # API Reference
 
 > Package: `com.ifels.controlflex.api`  
-> Version: 0.9.3
+> Version: 0.9.2.5
 > Thread model: All methods must be called from the client thread unless noted otherwise
 
 ## Type List
@@ -57,7 +57,7 @@ IInteractiveContextRegistrar getInteractiveContextRegistrar()  // null if unavai
 ### Utilities
 
 ```java
-String getApiVersion()    // e.g. "0.9.3"
+String getApiVersion()    // e.g. "0.9.2.5"
 void reloadGuides()       // Reload guide definitions
 ```
 

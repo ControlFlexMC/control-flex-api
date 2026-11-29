@@ -7,7 +7,7 @@ package com.ifels.controlflex.api;
  * types return {@code null} from
  * {@link IStateAdaptationInfo#getMoveMode()}.</p>
  *
- * @since 0.9.3.0
+ * @since 0.9.2.5
  */
 public enum StateMoveMode {
     /** Continuous analog movement (the UI label is "Analog Smooth"). */

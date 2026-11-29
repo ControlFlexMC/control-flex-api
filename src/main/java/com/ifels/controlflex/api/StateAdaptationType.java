@@ -3,7 +3,7 @@ package com.ifels.controlflex.api;
 /**
  * State adaptation type.
  *
- * @since 0.9.3.0
+ * @since 0.9.2.5
  */
 public enum StateAdaptationType {
     /** Vehicle state; target is an entity type id. */

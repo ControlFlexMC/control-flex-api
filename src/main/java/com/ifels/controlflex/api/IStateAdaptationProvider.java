@@ -20,7 +20,7 @@ package com.ifels.controlflex.api;
  *
  * <p><b>Thread safety</b>: call from the client thread.</p>
  *
- * @since 0.9.3.0
+ * @since 0.9.2.5
  */
 public interface IStateAdaptationProvider {
 

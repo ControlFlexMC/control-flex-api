@@ -12,7 +12,7 @@ import java.util.List;
  * and no conflict winner has been selected, the provider returns {@code null}
  * instead of guessing.</p>
  *
- * @since 0.9.3.0
+ * @since 0.9.2.5
  */
 public interface IStateAdaptationInfo {
 
