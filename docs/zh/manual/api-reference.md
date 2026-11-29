@@ -1,7 +1,7 @@
 # API 参考
 
 > 包路径: `com.ifels.controlflex.api`  
-> 版本: 0.9.2  
+> 版本: 0.9.3
 > 线程模型: 所有方法必须在客户端主线程调用（除非特别标注）
 
 ## 类型清单
@@ -18,6 +18,10 @@
 | `IControllerCapabilities` | 控制器硬件能力 |
 | `IPlayerStateRegistry` | 第三方模组状态推送 |
 | `IInteractiveContextRegistrar` | 交互式 Overlay 前后台声明 |
+| `IStateAdaptationProvider` | 生效的 State adaptation 配置查询 |
+| `IStateAdaptationInfo` | 一条生效的适配条目 |
+| `StateAdaptationType` | DRIVING / HOLDING / CROSSHAIR |
+| `StateMoveMode` | ANALOG / EIGHT_WAY / WASD |
 | `InputMode` | 输入模式（KEYBOARD_MOUSE / MIXED） |
 | `ControllerType` | 控制器类型枚举 |
 
@@ -46,15 +50,41 @@ boolean isControllerConnected()     // 有控制器连接
 IActionStateProvider getActionStateProvider()    // null = 不可用
 IInputProvider getInputProvider()                // null = 不可用
 IPlayerStateRegistry getPlayerStateRegistry()    // null = 不可用
+IStateAdaptationProvider getStateAdaptationProvider()  // null = 不可用/版本过旧
 IInteractiveContextRegistrar getInteractiveContextRegistrar()  // null = 不可用
 ```
 
 ### 工具
 
 ```java
-String getApiVersion()    // e.g. "0.9.2"
+String getApiVersion()    // e.g. "0.9.3"
 void reloadGuides()       // 重新加载 guide 配置
 ```
+
+---
+
+## State Adaptation 查询
+
+```java
+IStateAdaptationInfo getStateAdaptation(
+        StateAdaptationType type,
+        String targetId
+);
+```
+
+返回**冲突解析后的生效条目**。没有匹配、target 非法、或存在冲突但没有 winner 时返回
+`null`。
+
+Target 格式：
+
+| 类型 | Target |
+|------|--------|
+| `DRIVING` | 实体类型 id，如 `mts:builder_seat`；可带 `entity:` 前缀 |
+| `HOLDING` | 物品 id，如 `minecraft:bow`；可带 `item:` 前缀 |
+| `CROSSHAIR` | `block:<id>` 或 `entity:<id>` |
+
+返回的 `IStateAdaptationInfo` 包含所属模组、entry 名称、targets、override
+actions、defaults、layers；driving entry 还包含 `StateMoveMode`。
 
 ---
 

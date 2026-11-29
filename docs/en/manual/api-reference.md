@@ -1,7 +1,7 @@
 # API Reference
 
 > Package: `com.ifels.controlflex.api`  
-> Version: 0.9.2  
+> Version: 0.9.3
 > Thread model: All methods must be called from the client thread unless noted otherwise
 
 ## Type List
@@ -18,6 +18,10 @@
 | `IControllerCapabilities` | Controller hardware capabilities |
 | `IPlayerStateRegistry` | Third-party mod state push |
 | `IInteractiveContextRegistrar` | Interactive overlay foreground/background declaration |
+| `IStateAdaptationProvider` | Effective State adaptation config lookup |
+| `IStateAdaptationInfo` | One effective adaptation entry |
+| `StateAdaptationType` | DRIVING / HOLDING / CROSSHAIR |
+| `StateMoveMode` | ANALOG / EIGHT_WAY / WASD |
 | `InputMode` | Input mode (KEYBOARD_MOUSE / MIXED) |
 | `ControllerType` | Controller type enum |
 
@@ -46,15 +50,42 @@ boolean isControllerConnected()     // A controller is connected
 IActionStateProvider getActionStateProvider()    // null if unavailable
 IInputProvider getInputProvider()                // null if unavailable
 IPlayerStateRegistry getPlayerStateRegistry()    // null if unavailable
+IStateAdaptationProvider getStateAdaptationProvider()  // null if unavailable / too old
 IInteractiveContextRegistrar getInteractiveContextRegistrar()  // null if unavailable
 ```
 
 ### Utilities
 
 ```java
-String getApiVersion()    // e.g. "0.9.2"
+String getApiVersion()    // e.g. "0.9.3"
 void reloadGuides()       // Reload guide definitions
 ```
+
+---
+
+## State Adaptation Queries
+
+```java
+IStateAdaptationInfo getStateAdaptation(
+        StateAdaptationType type,
+        String targetId
+);
+```
+
+Returns the **conflict-resolved effective entry**, or `null` when nothing
+matches, the target is invalid, or matching entries have no conflict winner.
+
+Target formats:
+
+| Type | Target |
+|------|--------|
+| `DRIVING` | Entity type id, e.g. `mts:builder_seat`; optional `entity:` prefix |
+| `HOLDING` | Item id, e.g. `minecraft:bow`; optional `item:` prefix |
+| `CROSSHAIR` | `block:<id>` or `entity:<id>` |
+
+The returned `IStateAdaptationInfo` contains the owning mod, entry name,
+targets, override actions, defaults, layers, and for driving entries the
+selected `StateMoveMode`.
 
 ---
 
