@@ -13,6 +13,20 @@ public interface IInputProvider {
     boolean isConnected();
 
     /**
+     * Whether ControlFlex's global analog-movement switch is enabled.
+     *
+     * <p>When this is false, movement modes such as Analog Smooth are not
+     * applied by ControlFlex's movement input path. Bridge mods that inject
+     * their own analog values should honor the same gate.</p>
+     *
+     * @return true when analog movement is globally enabled
+     * @since 0.9.2.5
+     */
+    default boolean isAnalogMovementEnabled() {
+        return true;
+    }
+
+    /**
      * Get the current controller state.
      *
      * <p>The returned object is a <b>read-only live view</b> that reflects
