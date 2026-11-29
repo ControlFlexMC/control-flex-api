@@ -84,8 +84,7 @@ Target formats:
 | `CROSSHAIR` | `block:<id>` or `entity:<id>` |
 
 The returned `IStateAdaptationInfo` contains the owning mod, entry name,
-targets, override actions, defaults, layers, and for driving entries the
-selected `StateMoveMode`.
+override actions, and for driving entries the selected `StateMoveMode`.
 
 ---
 

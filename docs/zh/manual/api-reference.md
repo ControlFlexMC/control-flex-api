@@ -83,8 +83,8 @@ Target 格式：
 | `HOLDING` | 物品 id，如 `minecraft:bow`；可带 `item:` 前缀 |
 | `CROSSHAIR` | `block:<id>` 或 `entity:<id>` |
 
-返回的 `IStateAdaptationInfo` 包含所属模组、entry 名称、targets、override
-actions、defaults、layers；driving entry 还包含 `StateMoveMode`。
+返回的 `IStateAdaptationInfo` 包含所属模组、entry 名称、override actions；
+driving entry 还包含 `StateMoveMode`。
 
 ---
 
