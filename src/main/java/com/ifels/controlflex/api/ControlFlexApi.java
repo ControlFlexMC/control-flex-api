@@ -24,6 +24,7 @@ public final class ControlFlexApi {
     private static volatile ICursorController cursorController;
     private static volatile IScreenHandlerRegistry screenHandlerRegistry;
     private static volatile IPlayerStateRegistry playerStateRegistry;
+    private static volatile IStateAdaptationProvider stateAdaptationProvider;
     private static volatile GuideReloadCallback guideReloadCallback;
     private static volatile IInteractiveContextRegistrar interactiveContextRegistrar;
 
@@ -122,6 +123,20 @@ public final class ControlFlexApi {
      */
     public static IPlayerStateRegistry getPlayerStateRegistry() {
         return playerStateRegistry;
+    }
+
+    /**
+     * Get the provider for querying effective State adaptation configuration.
+     *
+     * <p>Queries take an adaptation type and a concrete target id. The provider
+     * returns only the conflict-resolved effective entry; it does not require
+     * the player to be in that state.</p>
+     *
+     * @return provider instance, or null if ControlFlex is not available or too old
+     * @since 0.9.2.5
+     */
+    public static IStateAdaptationProvider getStateAdaptationProvider() {
+        return stateAdaptationProvider;
     }
 
     /**
@@ -275,6 +290,21 @@ public final class ControlFlexApi {
                 "Use ControlFlexApi.getXxx() for public API access.");
         }
         playerStateRegistry = registry;
+    }
+
+    /** @internal */
+    public static void setStateAdaptationProvider(IStateAdaptationProvider provider) {
+        Objects.requireNonNull(provider,
+            "[ControlFlexApi] StateAdaptationProvider must not be null. " +
+            "This is an internal method — do not call from bridge mods.");
+        if (stateAdaptationProvider != null) {
+            throw new IllegalStateException(
+                "[ControlFlexApi] StateAdaptationProvider already set. " +
+                "ControlFlexApi.setXxx methods are internal. " +
+                "Use ControlFlexApi.getXxx() for public API access.");
+        }
+        verifyControlFlexImpl(provider, "StateAdaptationProvider");
+        stateAdaptationProvider = provider;
     }
 
     /** @internal */

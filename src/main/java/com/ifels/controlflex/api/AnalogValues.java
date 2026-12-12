@@ -35,7 +35,7 @@ package com.ifels.controlflex.api;
  *
  * <p><b>Thread safety</b>: client main thread only, same as the state view passed in.</p>
  *
- * @since 0.9.3.0
+ * @since 0.9.2.5
  */
 public final class AnalogValues {
 
